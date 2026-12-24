@@ -19,12 +19,11 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import ssl
 import time
 from typing import Any
 
-import certifi
 import websockets
+from homeassistant.util.ssl import get_default_context
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -49,7 +48,7 @@ class TrainFormationTracker:
     def __init__(self, api_key: str) -> None:
         """Initialize the tracker (does not connect until `start()` is called)."""
         self._uri = f"wss://api.geops.io/realtime-ws/v1/?key={api_key}"
-        self._ssl_context = ssl.create_default_context(cafile=certifi.where())
+        self._ssl_context = get_default_context()
         self._cache: dict[str, tuple[int, float]] = {}
         self._task: asyncio.Task[None] | None = None
         self._stop = False

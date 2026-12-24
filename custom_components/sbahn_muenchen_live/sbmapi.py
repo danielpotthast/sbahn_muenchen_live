@@ -4,12 +4,11 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import ssl
 from datetime import datetime
 from typing import Any
 
-import certifi
 import websockets
+from homeassistant.util.ssl import get_default_context
 
 from .stations import station_by_name
 
@@ -29,7 +28,7 @@ class SbmApi:
         self.station_id = station_id
         self.api_key = api_key or "5cc87b12d7c5370001c1d655112ec5c21e0f441792cfc2fafe3e7a1e"
         self.uri = f"wss://api.geops.io/realtime-ws/v1/?key={self.api_key}"
-        self.ssl_context = ssl.create_default_context(cafile=certifi.where())
+        self.ssl_context = get_default_context()
 
     @staticmethod
     async def station_async(station_name: str) -> dict[str, Any] | None:
