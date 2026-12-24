@@ -1,6 +1,6 @@
 {
   "domain": "sbahn_muenchen_live",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "name": "S-Bahn München Live",
   "codeowners": [],
   "config_flow": true,
